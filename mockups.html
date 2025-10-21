@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HubSpot Implementation Mock-ups</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        .mockup-showcase {
+            padding: 2rem 0;
+        }
+        
+        .mockup-frame {
+            background: #f5f7fa;
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        
+        .mockup-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e1e4e8;
+        }
+        
+        .mockup-title {
+            color: var(--secondary-color);
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .mockup-badge {
+            display: inline-block;
+            padding: 0.35rem 0.85rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .badge-possible {
+            background: #e6f7f4;
+            color: #0c7b6a;
+        }
+        
+        .badge-limited {
+            background: #fff8e6;
+            color: #9a6600;
+        }
+        
+        .badge-not-possible {
+            background: #ffe6e6;
+            color: #c41e3a;
+        }
+        
+        .mockup-preview {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-top: 1rem;
+            border: 1px solid #e1e4e8;
+        }
+        
+        .mockup-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .mockup-card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.25rem;
+            border: 2px solid #e1e4e8;
+            transition: all 0.3s ease;
+        }
+        
+        .mockup-card:hover {
+            border-color: var(--primary-color);
+            box-shadow: 0 4px 12px rgba(255, 122, 89, 0.15);
+        }
+        
+        .chart-placeholder {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6b7280;
+            font-weight: 500;
+            border: 2px dashed #cbd5e0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .chart-placeholder::before {
+            content: '';
+            position: absolute;
+            width: 80%;
+            height: 60%;
+            background: linear-gradient(to top, 
+                rgba(255, 122, 89, 0.2) 0%, 
+                rgba(255, 122, 89, 0.1) 40%,
+                transparent 80%);
+            bottom: 0;
+            left: 10%;
+            border-radius: 4px;
+        }
+        
+        .kpi-mockup {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .kpi-card-mock {
+            background: linear-gradient(135deg, #ff7a59 0%, #ff8f73 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(255, 122, 89, 0.2);
+        }
+        
+        .kpi-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 0.5rem 0;
+        }
+        
+        .kpi-label {
+            font-size: 0.9rem;
+            opacity: 0.95;
+            font-weight: 500;
+        }
+        
+        .filter-mockup {
+            background: #f9fafb;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 1.25rem;
+            margin: 1rem 0;
+        }
+        
+        .filter-row {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        
+        .filter-item {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .filter-item label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 0.5rem;
+        }
+        
+        .filter-item select {
+            width: 100%;
+            padding: 0.625rem 1rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 6px;
+            background: white;
+            font-size: 0.9375rem;
+            color: #1f2937;
+            cursor: pointer;
+        }
+        
+        .table-mockup {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .table-mockup th {
+            background: #f9fafb;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: #374151;
+            border-bottom: 2px solid #e5e7eb;
+        }
+        
+        .table-mockup td {
+            padding: 1rem;
+            border-bottom: 1px solid #f3f4f6;
+            color: #6b7280;
+        }
+        
+        .table-mockup tr:hover {
+            background: #f9fafb;
+        }
+        
+        .limitation-note {
+            background: #fff8e6;
+            border-left: 4px solid #f59e0b;
+            padding: 1rem 1.25rem;
+            margin: 1.5rem 0;
+            border-radius: 6px;
+        }
+        
+        .limitation-note h4 {
+            color: #92400e;
+            margin: 0 0 0.5rem 0;
+            font-size: 1rem;
+        }
+        
+        .limitation-note p {
+            margin: 0;
+            color: #78350f;
+            font-size: 0.9375rem;
+        }
+        
+        .implementation-notes {
+            background: #e6f3ff;
+            border: 2px solid #bfdbfe;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .implementation-notes h3 {
+            color: #1e40af;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .implementation-notes ul {
+            margin: 0.75rem 0;
+            padding-left: 1.5rem;
+            color: #1e3a8a;
+        }
+        
+        .implementation-notes li {
+            margin: 0.5rem 0;
+        }
+        
+        .comparison-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .comparison-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 2px solid #e5e7eb;
+        }
+        
+        .comparison-header {
+            font-weight: 700;
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid #e5e7eb;
+        }
+        
+        .requested-header {
+            color: #6366f1;
+        }
+        
+        .hubspot-header {
+            color: #ff7a59;
+        }
+        
+        .feature-list {
+            list-style: none;
+            padding: 0;
+            margin: 1rem 0;
+        }
+        
+        .feature-list li {
+            padding: 0.75rem 0;
+            display: flex;
+            align-items: start;
+            gap: 0.75rem;
+            border-bottom: 1px solid #f3f4f6;
+        }
+        
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .icon-check {
+            color: #10b981;
+            font-weight: bold;
+            font-size: 1.25rem;
+        }
+        
+        .icon-warning {
+            color: #f59e0b;
+            font-weight: bold;
+            font-size: 1.25rem;
+        }
+        
+        .icon-cross {
+            color: #ef4444;
+            font-weight: bold;
+            font-size: 1.25rem;
+        }
+        
+        @media (max-width: 768px) {
+            .comparison-section {
+                grid-template-columns: 1fr;
+            }
+            
+            .mockup-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .kpi-mockup {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+                <span>HubSpot Mock-up</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Overview</a></li>
+                <li><a href="leadership-dashboard.html">Leadership Dashboard</a></li>
+                <li><a href="reporting-dashboard.html">Reporting Dashboard</a></li>
+                <li><a href="sales-marketing-dashboard.html">Sales × Marketing</a></li>
+                <li><a href="mockups.html" class="active">Mock-ups</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <header class="page-header">
+            <h1>🎨 HubSpot Implementation Mock-ups</h1>
+            <p class="subtitle">Visual representations of what can be built with HubSpot's native reporting tools</p>
+        </header>
+
+        <section class="mockup-showcase">
+            <div class="info-card" style="margin-bottom: 2rem;">
+                <div class="info-header">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="16" x2="12" y2="12"></line>
+                        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                    </svg>
+                    <h2>About These Mock-ups</h2>
+                </div>
+                <div class="info-content">
+                    <p>These mock-ups demonstrate what the actual HubSpot dashboards will look like when implemented. Each design uses <strong>only native HubSpot reporting capabilities</strong> available with your current Sales Hub + Marketing Hub subscription.</p>
+                    <p style="margin-top: 1rem;"><strong>Key Difference:</strong> These mock-ups show the HubSpot-native version with workarounds and limitations, rather than the full-featured BI tool version originally requested.</p>
+                </div>
+            </div>
+
+            <!-- Dashboard 1: Leadership Dashboard Mock-up -->
+            <div class="mockup-frame">
+                <div class="mockup-header">
+                    <div class="mockup-title">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="20" x2="12" y2="10"></line>
+                            <line x1="18" y1="20" x2="18" y2="4"></line>
+                            <line x1="6" y1="20" x2="6" y2="16"></line>
+                        </svg>
+                        Leadership Dashboard - HubSpot Version
+                    </div>
+                    <span class="mockup-badge badge-possible">✓ 80% Achievable</span>
+                </div>
+
+                <!-- Global Filters -->
+                <div class="filter-mockup">
+                    <h4 style="margin: 0 0 1rem 0; color: #374151; font-size: 1rem;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: inline; vertical-align: middle; margin-right: 0.5rem;">
+                            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+                        </svg>
+                        Dashboard Filters (Global - Applies to All Reports)
+                    </h4>
+                    <div class="filter-row">
+                        <div class="filter-item">
+                            <label>Date Range</label>
+                            <select>
+                                <option>This Quarter</option>
+                                <option>Last Quarter</option>
+                                <option>Year to Date</option>
+                                <option>Custom Range</option>
+                            </select>
+                        </div>
+                        <div class="filter-item">
+                            <label>Deal Owner</label>
+                            <select>
+                                <option>All Owners</option>
+                                <option>Sarah Johnson</option>
+                                <option>Mike Chen</option>
+                                <option>Alex Rodriguez</option>
+                            </select>
+                        </div>
+                        <div class="filter-item">
+                            <label>Team</label>
+                            <select>
+                                <option>All Teams</option>
+                                <option>Enterprise Sales</option>
+                                <option>Mid-Market</option>
+                                <option>SMB</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="limitation-note">
+                    <h4>⚠️ HubSpot Limitation</h4>
+                    <p><strong>No per-report filters:</strong> HubSpot only supports global dashboard filters. Individual reports cannot have their own dropdown filters. Workaround: Create separate dashboards for different views (e.g., one dashboard per team or region).</p>
+                </div>
+
+                <!-- KPI Cards -->
+                <div class="mockup-preview">
+                    <h3 style="margin-top: 0; color: #374151;">Key Performance Indicators</h3>
+                    <div class="kpi-mockup">
+                        <div class="kpi-card-mock" style="background: linear-gradient(135deg, #ff7a59 0%, #ff8f73 100%);">
+                            <div class="kpi-label">Total Pipeline Value</div>
+                            <div class="kpi-value">$2.4M</div>
+                            <div style="font-size: 0.85rem; opacity: 0.9;">↑ 15% vs last quarter</div>
+                        </div>
+                        <div class="kpi-card-mock" style="background: linear-gradient(135deg, #6366f1 0%, #818cf8 100%);">
+                            <div class="kpi-label">Win Rate</div>
+                            <div class="kpi-value">32%</div>
+                            <div style="font-size: 0.85rem; opacity: 0.9;">↑ 3% vs last quarter</div>
+                        </div>
+                        <div class="kpi-card-mock" style="background: linear-gradient(135deg, #10b981 0%, #34d399 100%);">
+                            <div class="kpi-label">Avg Deal Size</div>
+                            <div class="kpi-value">$45K</div>
+                            <div style="font-size: 0.85rem; opacity: 0.9;">↑ 8% vs last quarter</div>
+                        </div>
+                        <div class="kpi-card-mock" style="background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);">
+                            <div class="kpi-label">Active Deals</div>
+                            <div class="kpi-value">127</div>
+                            <div style="font-size: 0.85rem; opacity: 0.9;">↓ 5 vs last quarter</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts -->
+                <div class="mockup-grid">
+                    <div class="mockup-card">
+                        <h4 style="margin-top: 0; color: #374151;">Deal Stage Breakdown</h4>
+                        <div style="height: 250px; position: relative;">
+                            <canvas id="mockDealStageChart"></canvas>
+                        </div>
+                        <div style="margin-top: 0.75rem; padding: 0.75rem; background: #f9fafb; border-radius: 6px;">
+                            <small style="color: #6b7280;">
+                                <strong>✓ Fully Possible</strong> - Standard HubSpot bar chart showing count or amount by deal stage
+                            </small>
+                        </div>
+                    </div>
+
+                    <div class="mockup-card">
+                        <h4 style="margin-top: 0; color: #374151;">Technical Gross Profit Trend</h4>
+                        <div style="height: 250px; position: relative;">
+                            <canvas id="mockTechGPChart"></canvas>
+                        </div>
+                        <div style="margin-top: 0.75rem; padding: 0.75rem; background: #fff8e6; border-radius: 6px;">
+                            <small style="color: #92400e;">
+                                <strong>⚠️ Limited</strong> - Static target line only. Cannot dynamically change based on date filter selection.
+                            </small>
+                        </div>
+                    </div>
+
+                    <div class="mockup-card">
+                        <h4 style="margin-top: 0; color: #374151;">Delivery Gross Profit Trend</h4>
+                        <div style="height: 250px; position: relative;">
+                            <canvas id="mockDeliveryGPChart"></canvas>
+                        </div>
+                        <div style="margin-top: 0.75rem; padding: 0.75rem; background: #fff8e6; border-radius: 6px;">
+                            <small style="color: #92400e;">
+                                <strong>⚠️ Limited</strong> - Requires custom GP% property in HubSpot. Must be calculated via workflow or manually entered.
+                            </small>
+                        </div>
+                    </div>
+
+                    <div class="mockup-card">
+                        <h4 style="margin-top: 0; color: #374151;">Win Rate by Month</h4>
+                        <div style="height: 250px; position: relative;">
+                            <canvas id="mockWinRateChart"></canvas>
+                        </div>
+                        <div style="margin-top: 0.75rem; padding: 0.75rem; background: #f9fafb; border-radius: 6px;">
+                            <small style="color: #6b7280;">
+                                <strong>✓ Fully Possible</strong> - Win rate calculation (Won Deals / Total Deals) available in HubSpot
+                            </small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Deal List -->
+                <div class="mockup-preview">
+                    <h3 style="margin-top: 0; color: #374151;">Top Deals by Value</h3>
+                    <table class="table-mockup">
+                        <thead>
+                            <tr>
+                                <th>Deal Name</th>
+                                <th>Amount</th>
+                                <th>Stage</th>
+                                <th>Close Date</th>
+                                <th>Owner</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Enterprise Implementation - Acme Corp</strong></td>
+                                <td>$285,000</td>
+                                <td><span style="background: #e6f3ff; padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.875rem;">Proposal Sent</span></td>
+                                <td>Mar 15, 2025</td>
+                                <td>Sarah Johnson</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Platform Upgrade - TechCo</strong></td>
+                                <td>$175,000</td>
+                                <td><span style="background: #e6f7f4; padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.875rem;">Negotiation</span></td>
+                                <td>Mar 22, 2025</td>
+                                <td>Mike Chen</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Integration Services - DataFlow Inc</strong></td>
+                                <td>$125,000</td>
+                                <td><span style="background: #fff8e6; padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.875rem;">Demo Scheduled</span></td>
+                                <td>Apr 5, 2025</td>
+                                <td>Alex Rodriguez</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Annual Contract - GrowthCo</strong></td>
+                                <td>$98,000</td>
+                                <td><span style="background: #e6f3ff; padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.875rem;">Proposal Sent</span></td>
+                                <td>Mar 30, 2025</td>
+                                <td>Sarah Johnson</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Consulting Package - StartupXYZ</strong></td>
+                                <td>$65,000</td>
+                                <td><span style="background: #fff8e6; padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.875rem;">Qualified</span></td>
+                                <td>Apr 12, 2025</td>
+                                <td>Mike Chen</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div style="margin-top: 0.75rem; padding: 0.75rem; background: #f9fafb; border-radius: 6px;">
+                        <small style="color: #6b7280;">
+                            <strong>✓ Fully Possible</strong> - HubSpot list-based reports with sorting, filtering, and custom columns
+                        </small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard 2: Reporting Dashboard Mock-up -->
+            <div class="mockup-frame">
+                <div class="mockup-header">
+                    <div class="mockup-title">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                        </svg>
+                        Pipeline & Conversion Dashboard - HubSpot Version
+                    </div>
+                    <span class="mockup-badge badge-limited">⚠️ 70% Achievable</span>
+                </div>
+
+                <!-- Global Filters -->
+                <div class="filter-mockup">
+                    <h4 style="margin: 0 0 1rem 0; color: #374151; font-size: 1rem;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: inline; vertical-align: middle; margin-right: 0.5rem;">
+                            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+                        </svg>
+                        Dashboard Filters (Global - Applies to All Reports)
+                    </h4>
+                    <div class="filter-row">
+                        <div class="filter-item">
+                            <label>Time Period</label>
+                            <select>
+                                <option>This Month</option>
+                                <option>Last Month</option>
+                                <option>This Quarter</option>
+                                <option>Last Quarter</option>
+                            </select>
+                        </div>
+                        <div class="filter-item">
+                            <label>Pipeline</label>
+                            <select>
+                                <option>All Pipelines</option>
+                                <option>Sales Pipeline</option>
+                                <option>Partner Pipeline</option>
+                            </select>
+                        </div>
+                        <div class="filter-item">
+                            <label>Deal Type</label>
+                            <select>
+                                <option>All Types</option>
+                                <option>New Business</option>
+                                <option>Renewal</option>
+                                <option>Upsell</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts -->
+                <div class="mockup-grid">
+                    <div class="mockup-card" style="grid-column: 1 / -1;">
+                        <h4 style="margin-top: 0; color: #374151;">Conversion Funnel (Alternative Visualization)</h4>
+                        <div style="height: 200px; position: relative;">
+                            <canvas id="mockFunnelChart"></canvas>
+                        </div>
+                        <div style="margin-top: 1rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem;">
+                            <div style="text-align: center; padding: 0.75rem; background: #f9fafb; border-radius: 6px;">
+                                <div style="font-size: 1.5rem; font-weight: 700; color: #6366f1;">450</div>
+                                <div style="font-size: 0.875rem; color: #6b7280;">Leads</div>
+                            </div>
+                            <div style="text-align: center; padding: 0.75rem; background: #f9fafb; border-radius: 6px;">
+                                <div style="font-size: 1.5rem; font-weight: 700; color: #6366f1;">180</div>
+                                <div style="font-size: 0.875rem; color: #6b7280;">Qualified (40%)</div>
+                            </div>
+                            <div style="text-align: center; padding: 0.75rem; background: #f9fafb; border-radius: 6px;">
+                                <div style="font-size: 1.5rem; font-weight: 700; color: #6366f1;">95</div>
+                                <div style="font-size: 0.875rem; color: #6b7280;">Proposal (52%)</div>
+                            </div>
+                            <div style="text-align: center; padding: 0.75rem; background: #f9fafb; border-radius: 6px;">
+                                <div style="font-size: 1.5rem; font-weight: 700; color: #10b981;">38</div>
+                                <div style="font-size: 0.875rem; color: #6b7280;">Won (40%)</div>
+                            </div>
+                        </div>
+                        <div style="margin-top: 0.75rem; padding: 0.75rem; background: #ffe6e6; border-radius: 6px;">
+                            <small style="color: #991b1b;">
+                                <strong>✗ Not a True Funnel:</strong> HubSpot doesn't support traditional funnel charts. This uses horizontal bars + KPI cards to simulate funnel visualization. For true funnel charts with automatic stage progression and conversion rate calculations, a BI tool would be required.
+                            </small>
+                        </div>
+                    </div>
+
+                    <div class="mockup-card">
+                        <h4 style="margin-top: 0; color: #374151;">Pipeline Value by Stage</h4>
+                        <div style="height: 250px; position: relative;">
+                            <canvas id="mockPipelineChart"></canvas>
+                        </div>
+                        <div style="margin-top: 0.75rem; padding: 0.75rem; background: #f9fafb; border-radius: 6px;">
+                            <small style="color: #6b7280;">
+                                <strong>✓ Fully Possible</strong> - Stacked bar chart showing pipeline value breakdown
+                            </small>
+                        </div>
+                    </div>
+
+                    <div class="mockup-card">
+                        <h4 style="margin-top: 0; color: #374151;">Revenue Trend</h4>
+                        <div style="height: 250px; position: relative;">
+                            <canvas id="mockRevenueChart"></canvas>
+                        </div>
+                        <div style="margin-top: 0.75rem; padding: 0.75rem; background: #f9fafb; border-radius: 6px;">
+                            <small style="color: #6b7280;">
+                                <strong>✓ Fully Possible</strong> - Time-based line/area chart with deal close date
+                            </small>
+                        </div>
+                    </div>
+
+                    <div class="mockup-card">
+                        <h4 style="margin-top: 0; color: #374151;">Sales Activity Tracking</h4>
+                        <div style="height: 250px; position: relative;">
+                            <canvas id="mockActivityChart"></canvas>
+                        </div>
+                        <div style="margin-top: 0.75rem; padding: 0.75rem; background: #f9fafb; border-radius: 6px;">
+                            <small style="color: #6b7280;">
+                                <strong>✓ Fully Possible</strong> - Activity reports available in HubSpot CRM
+                            </small>
+                        </div>
+                    </div>
+
+                    <div class="mockup-card">
+                        <h4 style="margin-top: 0; color: #374151;">Deal Size Distribution</h4>
+                        <div style="height: 250px; position: relative;">
+                            <canvas id="mockDealSizeChart"></canvas>
+                        </div>
+                        <div style="margin-top: 0.75rem; padding: 0.75rem; background: #fff8e6; border-radius: 6px;">
+                            <small style="color: #92400e;">
+                                <strong>⚠️ Limited</strong> - Requires creating custom deal size range property with calculated values
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Comparison Section -->
+            <div class="comparison-section">
+                <div class="comparison-card">
+                    <div class="comparison-header requested-header">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: inline; vertical-align: middle; margin-right: 0.5rem;">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                        </svg>
+                        Project Requirements
+                    </div>
+                    <ul class="feature-list">
+                        <li>
+                            <span class="icon-check">✓</span>
+                            <span>Deal stage reporting & KPIs</span>
+                        </li>
+                        <li>
+                            <span class="icon-warning">⚠</span>
+                            <span>Target lines on charts (static only)</span>
+                        </li>
+                        <li>
+                            <span class="icon-cross">✗</span>
+                            <span>Per-report dropdown filters</span>
+                        </li>
+                        <li>
+                            <span class="icon-cross">✗</span>
+                            <span>Advanced funnel visualizations</span>
+                        </li>
+                        <li>
+                            <span class="icon-check">✓</span>
+                            <span>Time-based trend analysis</span>
+                        </li>
+                        <li>
+                            <span class="icon-warning">⚠</span>
+                            <span>Gross profit tracking (needs custom property)</span>
+                        </li>
+                        <li>
+                            <span class="icon-cross">✗</span>
+                            <span>Dynamic targets based on selection</span>
+                        </li>
+                        <li>
+                            <span class="icon-check">✓</span>
+                            <span>Deal lists with sorting/filtering</span>
+                        </li>
+                        <li>
+                            <span class="icon-warning">⚠</span>
+                            <span>Single unified dashboard (needs 6-8 separate dashboards)</span>
+                        </li>
+                        <li>
+                            <span class="icon-check">✓</span>
+                            <span>Sales activity tracking</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="comparison-card">
+                    <div class="comparison-header hubspot-header">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: inline; vertical-align: middle; margin-right: 0.5rem;">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="16 12 12 8 8 12"></polyline>
+                            <line x1="12" y1="16" x2="12" y2="8"></line>
+                        </svg>
+                        HubSpot Implementation
+                    </div>
+                    <ul class="feature-list">
+                        <li>
+                            <span class="icon-check">✓</span>
+                            <span>Full deal stage reporting with standard charts</span>
+                        </li>
+                        <li>
+                            <span class="icon-warning">⚠</span>
+                            <span>Static target lines (manually set, don't adjust with filters)</span>
+                        </li>
+                        <li>
+                            <span class="icon-warning">⚠</span>
+                            <span>Global dashboard filters only (all reports affected)</span>
+                        </li>
+                        <li>
+                            <span class="icon-warning">⚠</span>
+                            <span>Bar chart funnel alternative with conversion rate KPIs</span>
+                        </li>
+                        <li>
+                            <span class="icon-check">✓</span>
+                            <span>Full time-based analysis with date filtering</span>
+                        </li>
+                        <li>
+                            <span class="icon-warning">⚠</span>
+                            <span>Requires workflow to calculate GP% custom property</span>
+                        </li>
+                        <li>
+                            <span class="icon-cross">✗</span>
+                            <span>Target lines are static values, not dynamic</span>
+                        </li>
+                        <li>
+                            <span class="icon-check">✓</span>
+                            <span>Full list-based reporting with custom columns</span>
+                        </li>
+                        <li>
+                            <span class="icon-warning">⚠</span>
+                            <span>Need 6-8 dashboards organized by function/audience</span>
+                        </li>
+                        <li>
+                            <span class="icon-check">✓</span>
+                            <span>Full activity tracking (calls, emails, meetings)</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Key Limitations Summary -->
+            <div class="mockup-frame" style="background: #fef8e7; border: 2px solid #f59e0b;">
+                <div style="text-align: center;">
+                    <h2 style="color: #92400e; margin-top: 0;">⚠️ Critical HubSpot Limitations</h2>
+                    <p style="color: #78350f; font-size: 1.125rem; max-width: 800px; margin: 1rem auto;">
+                        These are hard constraints of HubSpot's reporting system that cannot be worked around without upgrading to Operations Hub or integrating a BI tool.
+                    </p>
+                </div>
+                
+                <div class="mockup-grid" style="margin-top: 2rem;">
+                    <div style="background: white; padding: 1.5rem; border-radius: 8px; border: 2px solid #fbbf24;">
+                        <h4 style="color: #92400e; margin-top: 0;">No Per-Report Filters</h4>
+                        <p style="color: #78350f; font-size: 0.9375rem;">
+                            Only global dashboard filters are available. Each individual report cannot have its own dropdown filter. This means you can't filter one chart by "Product A" while keeping another chart showing "All Products" on the same dashboard.
+                        </p>
+                        <div style="margin-top: 1rem; padding: 0.75rem; background: #fef8e7; border-radius: 6px; border-left: 3px solid #f59e0b;">
+                            <strong style="color: #92400e;">Workaround:</strong> <span style="color: #78350f;">Create separate dashboards for different filter views</span>
+                        </div>
+                    </div>
+
+                    <div style="background: white; padding: 1.5rem; border-radius: 8px; border: 2px solid #fbbf24;">
+                        <h4 style="color: #92400e; margin-top: 0;">No True Funnel Charts</h4>
+                        <p style="color: #78350f; font-size: 0.9375rem;">
+                            HubSpot doesn't support traditional funnel visualizations with automatic stage-to-stage progression and conversion rate calculations between stages.
+                        </p>
+                        <div style="margin-top: 1rem; padding: 0.75rem; background: #fef8e7; border-radius: 6px; border-left: 3px solid #f59e0b;">
+                            <strong style="color: #92400e;">Workaround:</strong> <span style="color: #78350f;">Use horizontal bar charts + KPI cards showing conversion %</span>
+                        </div>
+                    </div>
+
+                    <div style="background: white; padding: 1.5rem; border-radius: 8px; border: 2px solid #fbbf24;">
+                        <h4 style="color: #92400e; margin-top: 0;">Static Target Lines Only</h4>
+                        <p style="color: #78350f; font-size: 0.9375rem;">
+                            Target/goal lines on charts are static values. They don't dynamically adjust when you change date range filters or other selections.
+                        </p>
+                        <div style="margin-top: 1rem; padding: 0.75rem; background: #fef8e7; border-radius: 6px; border-left: 3px solid #f59e0b;">
+                            <strong style="color: #92400e;">Workaround:</strong> <span style="color: #78350f;">Manually update target lines quarterly or use calculated goal properties</span>
+                        </div>
+                    </div>
+
+                    <div style="background: white; padding: 1.5rem; border-radius: 8px; border: 2px solid #fbbf24;">
+                        <h4 style="color: #92400e; margin-top: 0;">Limited External Data</h4>
+                        <p style="color: #78350f; font-size: 0.9375rem;">
+                            Without Operations Hub, you cannot sync external data from other systems (ERP, financial systems, marketing platforms outside HubSpot).
+                        </p>
+                        <div style="margin-top: 1rem; padding: 0.75rem; background: #fef8e7; border-radius: 6px; border-left: 3px solid #f59e0b;">
+                            <strong style="color: #92400e;">Workaround:</strong> <span style="color: #78350f;">Use HubSpot-native data only or manually import via CSV updates</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA Section -->
+            <div style="background: linear-gradient(135deg, #ff7a59 0%, #ff8f73 100%); color: white; text-align: center; padding: 3rem 2rem; border-radius: 12px; margin: 3rem 0;">
+                <h2 style="color: white; margin-bottom: 1rem; font-size: 2rem;">Ready to See the Interactive Version?</h2>
+                <p style="font-size: 1.125rem; margin-bottom: 2rem; opacity: 0.95;">
+                    These mock-ups are static designs. Click below to explore the fully interactive dashboards built with real Chart.js visualizations.
+                </p>
+                <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                    <a href="leadership-dashboard.html" class="btn" style="background: white; color: var(--primary-color); font-size: 1.125rem; padding: 1rem 2rem;">
+                        Leadership Dashboard →
+                    </a>
+                    <a href="reporting-dashboard.html" class="btn btn-secondary" style="font-size: 1.125rem; padding: 1rem 2rem;">
+                        Reporting Dashboard →
+                    </a>
+                    <a href="sales-marketing-dashboard.html" class="btn btn-secondary" style="font-size: 1.125rem; padding: 1rem 2rem;">
+                        Sales × Marketing Dashboard →
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <p>&copy; 2024 HubSpot Mock-up Project. Visual representations of HubSpot native reporting capabilities.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        // Initialize all charts when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // 1. Deal Stage Breakdown - Horizontal Bar Chart
+            const dealStageCtx = document.getElementById('mockDealStageChart');
+            if (dealStageCtx) {
+                new Chart(dealStageCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Qualified', 'Meeting Scheduled', 'Proposal Sent', 'Negotiation', 'Closed Won'],
+                        datasets: [{
+                            label: 'Number of Deals',
+                            data: [45, 32, 28, 18, 12],
+                            backgroundColor: [
+                                'rgba(99, 102, 241, 0.8)',
+                                'rgba(139, 92, 246, 0.8)',
+                                'rgba(168, 85, 247, 0.8)',
+                                'rgba(236, 72, 153, 0.8)',
+                                'rgba(16, 185, 129, 0.8)'
+                            ],
+                            borderColor: [
+                                'rgba(99, 102, 241, 1)',
+                                'rgba(139, 92, 246, 1)',
+                                'rgba(168, 85, 247, 1)',
+                                'rgba(236, 72, 153, 1)',
+                                'rgba(16, 185, 129, 1)'
+                            ],
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        indexAxis: 'y',
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false },
+                            title: { display: false }
+                        },
+                        scales: {
+                            x: {
+                                beginAtZero: true,
+                                grid: { color: 'rgba(0, 0, 0, 0.05)' }
+                            },
+                            y: {
+                                grid: { display: false }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // 2. Technical GP Trend - Line Chart with Target
+            const techGPCtx = document.getElementById('mockTechGPChart');
+            if (techGPCtx) {
+                new Chart(techGPCtx, {
+                    type: 'line',
+                    data: {
+                        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                        datasets: [
+                            {
+                                label: 'Technical GP%',
+                                data: [32, 35, 38, 36, 40, 42],
+                                borderColor: 'rgba(99, 102, 241, 1)',
+                                backgroundColor: 'rgba(99, 102, 241, 0.1)',
+                                fill: true,
+                                tension: 0.4,
+                                borderWidth: 3
+                            },
+                            {
+                                label: 'Target (35%)',
+                                data: [35, 35, 35, 35, 35, 35],
+                                borderColor: 'rgba(239, 68, 68, 1)',
+                                borderDash: [5, 5],
+                                borderWidth: 2,
+                                pointRadius: 0,
+                                fill: false
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: true, position: 'top' },
+                            title: { display: false }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                max: 50,
+                                ticks: { callback: value => value + '%' },
+                                grid: { color: 'rgba(0, 0, 0, 0.05)' }
+                            },
+                            x: {
+                                grid: { display: false }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // 3. Delivery GP Trend - Line Chart
+            const deliveryGPCtx = document.getElementById('mockDeliveryGPChart');
+            if (deliveryGPCtx) {
+                new Chart(deliveryGPCtx, {
+                    type: 'line',
+                    data: {
+                        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                        datasets: [
+                            {
+                                label: 'Delivery GP%',
+                                data: [28, 30, 27, 32, 35, 33],
+                                borderColor: 'rgba(16, 185, 129, 1)',
+                                backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                                fill: true,
+                                tension: 0.4,
+                                borderWidth: 3
+                            },
+                            {
+                                label: 'Target (30%)',
+                                data: [30, 30, 30, 30, 30, 30],
+                                borderColor: 'rgba(239, 68, 68, 1)',
+                                borderDash: [5, 5],
+                                borderWidth: 2,
+                                pointRadius: 0,
+                                fill: false
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: true, position: 'top' },
+                            title: { display: false }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                max: 50,
+                                ticks: { callback: value => value + '%' },
+                                grid: { color: 'rgba(0, 0, 0, 0.05)' }
+                            },
+                            x: {
+                                grid: { display: false }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // 4. Win Rate by Month - Bar Chart
+            const winRateCtx = document.getElementById('mockWinRateChart');
+            if (winRateCtx) {
+                new Chart(winRateCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                        datasets: [{
+                            label: 'Win Rate %',
+                            data: [28, 32, 35, 30, 38, 42],
+                            backgroundColor: 'rgba(16, 185, 129, 0.8)',
+                            borderColor: 'rgba(16, 185, 129, 1)',
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false },
+                            title: { display: false }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                max: 50,
+                                ticks: { callback: value => value + '%' },
+                                grid: { color: 'rgba(0, 0, 0, 0.05)' }
+                            },
+                            x: {
+                                grid: { display: false }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // 5. Conversion Funnel - Horizontal Bar (Simulating Funnel)
+            const funnelCtx = document.getElementById('mockFunnelChart');
+            if (funnelCtx) {
+                new Chart(funnelCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Leads', 'Qualified', 'Proposal', 'Won'],
+                        datasets: [{
+                            label: 'Count',
+                            data: [450, 180, 95, 38],
+                            backgroundColor: [
+                                'rgba(99, 102, 241, 0.8)',
+                                'rgba(139, 92, 246, 0.8)',
+                                'rgba(168, 85, 247, 0.8)',
+                                'rgba(16, 185, 129, 0.8)'
+                            ],
+                            borderColor: [
+                                'rgba(99, 102, 241, 1)',
+                                'rgba(139, 92, 246, 1)',
+                                'rgba(168, 85, 247, 1)',
+                                'rgba(16, 185, 129, 1)'
+                            ],
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        indexAxis: 'y',
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false },
+                            title: { display: false }
+                        },
+                        scales: {
+                            x: {
+                                beginAtZero: true,
+                                grid: { color: 'rgba(0, 0, 0, 0.05)' }
+                            },
+                            y: {
+                                grid: { display: false }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // 6. Pipeline Value by Stage - Stacked Bar
+            const pipelineCtx = document.getElementById('mockPipelineChart');
+            if (pipelineCtx) {
+                new Chart(pipelineCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Q1', 'Q2', 'Q3', 'Q4'],
+                        datasets: [
+                            {
+                                label: 'Qualified',
+                                data: [120, 150, 140, 180],
+                                backgroundColor: 'rgba(99, 102, 241, 0.8)'
+                            },
+                            {
+                                label: 'Proposal',
+                                data: [80, 95, 110, 125],
+                                backgroundColor: 'rgba(139, 92, 246, 0.8)'
+                            },
+                            {
+                                label: 'Negotiation',
+                                data: [60, 70, 85, 95],
+                                backgroundColor: 'rgba(236, 72, 153, 0.8)'
+                            },
+                            {
+                                label: 'Closed Won',
+                                data: [45, 55, 62, 70],
+                                backgroundColor: 'rgba(16, 185, 129, 0.8)'
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: true, position: 'top' }
+                        },
+                        scales: {
+                            x: { stacked: true, grid: { display: false } },
+                            y: { 
+                                stacked: true, 
+                                beginAtZero: true,
+                                ticks: { callback: value => '$' + value + 'K' },
+                                grid: { color: 'rgba(0, 0, 0, 0.05)' }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // 7. Revenue Trend - Area Chart
+            const revenueCtx = document.getElementById('mockRevenueChart');
+            if (revenueCtx) {
+                new Chart(revenueCtx, {
+                    type: 'line',
+                    data: {
+                        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                        datasets: [{
+                            label: 'Revenue ($K)',
+                            data: [180, 220, 195, 240, 285, 310],
+                            borderColor: 'rgba(255, 122, 89, 1)',
+                            backgroundColor: 'rgba(255, 122, 89, 0.2)',
+                            fill: true,
+                            tension: 0.4,
+                            borderWidth: 3
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false },
+                            title: { display: false }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: { callback: value => '$' + value + 'K' },
+                                grid: { color: 'rgba(0, 0, 0, 0.05)' }
+                            },
+                            x: {
+                                grid: { display: false }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // 8. Sales Activity Tracking - Multi-line
+            const activityCtx = document.getElementById('mockActivityChart');
+            if (activityCtx) {
+                new Chart(activityCtx, {
+                    type: 'line',
+                    data: {
+                        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                        datasets: [
+                            {
+                                label: 'Calls',
+                                data: [145, 160, 155, 170, 185, 195],
+                                borderColor: 'rgba(99, 102, 241, 1)',
+                                backgroundColor: 'rgba(99, 102, 241, 0.1)',
+                                tension: 0.4,
+                                borderWidth: 2
+                            },
+                            {
+                                label: 'Emails',
+                                data: [320, 340, 365, 380, 410, 425],
+                                borderColor: 'rgba(16, 185, 129, 1)',
+                                backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                                tension: 0.4,
+                                borderWidth: 2
+                            },
+                            {
+                                label: 'Meetings',
+                                data: [45, 52, 48, 58, 62, 68],
+                                borderColor: 'rgba(255, 122, 89, 1)',
+                                backgroundColor: 'rgba(255, 122, 89, 0.1)',
+                                tension: 0.4,
+                                borderWidth: 2
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: true, position: 'top' }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                grid: { color: 'rgba(0, 0, 0, 0.05)' }
+                            },
+                            x: {
+                                grid: { display: false }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // 9. Deal Size Distribution - Doughnut
+            const dealSizeCtx = document.getElementById('mockDealSizeChart');
+            if (dealSizeCtx) {
+                new Chart(dealSizeCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['< $10K', '$10K-$50K', '$50K-$100K', '$100K+'],
+                        datasets: [{
+                            data: [28, 42, 18, 12],
+                            backgroundColor: [
+                                'rgba(99, 102, 241, 0.8)',
+                                'rgba(139, 92, 246, 0.8)',
+                                'rgba(236, 72, 153, 0.8)',
+                                'rgba(16, 185, 129, 0.8)'
+                            ],
+                            borderColor: [
+                                'rgba(99, 102, 241, 1)',
+                                'rgba(139, 92, 246, 1)',
+                                'rgba(236, 72, 153, 1)',
+                                'rgba(16, 185, 129, 1)'
+                            ],
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                display: true,
+                                position: 'right'
+                            }
+                        }
+                    }
+                });
+            }
+
+        });
+    </script>
+</body>
+</html>
+

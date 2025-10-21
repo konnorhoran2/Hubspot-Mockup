@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales × Marketing Dashboard - HubSpot Mock-up</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+                <span>HubSpot Mock-up</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Overview</a></li>
+                <li><a href="leadership-dashboard.html">Leadership Dashboard</a></li>
+                <li><a href="reporting-dashboard.html">Reporting Dashboard</a></li>
+                <li><a href="sales-marketing-dashboard.html" class="active">Sales × Marketing</a></li>
+                <li><a href="mockups.html">Mock-ups</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="dashboard-wrapper">
+        <div class="container" style="max-width: 1600px; margin: 0 auto; padding: 1rem 2rem;">
+        <header class="page-header" style="margin-bottom: 1rem;">
+            <div class="header-content">
+                <h1 style="margin-bottom: 0.5rem;">Sales x Marketing Dashboard</h1>
+            </div>
+        </header>
+
+        <!-- Dashboard Filters -->
+        <div class="dashboard-filters">
+            <div class="filter-grid">
+                <div class="filter-field">
+                    <label>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg>
+                        Month
+                    </label>
+                    <select id="monthFilter">
+                        <option>Last 12 Months</option>
+                        <option>This Quarter</option>
+                        <option>This Year</option>
+                    </select>
+                </div>
+                <div class="filter-field">
+                    <label>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                        </svg>
+                        Pipeline Stage
+                    </label>
+                    <select id="pipelineStageFilter">
+                        <option>All Stages</option>
+                        <option>Stage 1-3</option>
+                        <option>Stage 4-7</option>
+                    </select>
+                </div>
+                <div class="filter-field">
+                    <label>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                        Location
+                    </label>
+                    <select id="locationFilter">
+                        <option>All Locations</option>
+                        <option>NSW</option>
+                        <option>VIC</option>
+                        <option>QLD</option>
+                    </select>
+                </div>
+                <div class="filter-field">
+                    <label>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                        Lead Source
+                    </label>
+                    <select id="leadSourceFilter">
+                        <option>All Sources</option>
+                        <option>Referrals</option>
+                        <option>Email Marketing</option>
+                    </select>
+                </div>
+                <div class="filter-field" style="display: flex; gap: 0.75rem; align-items: end;">
+                    <button class="filter-apply-btn" onclick="applyFilters()">Apply Filters</button>
+                    <button class="filter-reset-btn" onclick="resetFilters()">Reset</button>
+                </div>
+            </div>
+            
+            <div class="limitation-notice" style="margin-top: 1.5rem;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+                <div class="limitation-notice-content">
+                    <h4>✓ HubSpot Native Feature</h4>
+                    <p>These global filters are available in HubSpot. They apply to ALL reports on the dashboard (not per-report).</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- KPI Statistics Row -->
+        <div class="gradient-kpi-grid">
+            <div class="gradient-kpi-card teal">
+                <div class="kpi-label">TOTAL DEALS</div>
+                <div class="kpi-value">442K</div>
+                <div class="kpi-change">▲ 79.5%</div>
+            </div>
+            <div class="gradient-kpi-card blue">
+                <div class="kpi-label">WIN RATE</div>
+                <div class="kpi-value">15.5%</div>
+                <div class="kpi-change">▲ 53.6%</div>
+            </div>
+            <div class="gradient-kpi-card coral">
+                <div class="kpi-label">CLOSE RATE</div>
+                <div class="kpi-value">13.4%</div>
+                <div class="kpi-change">▲ 55.1%</div>
+            </div>
+            <div class="gradient-kpi-card yellow">
+                <div class="kpi-label">AVG DAYS</div>
+                <div class="kpi-value">45.31</div>
+                <div class="kpi-change">▼ 6.1%</div>
+            </div>
+            <div class="gradient-kpi-card teal">
+                <div class="kpi-label">TOTAL VALUE</div>
+                <div class="kpi-value">$9.5M</div>
+                <div class="kpi-change">▼ 1.8%</div>
+            </div>
+            <div class="gradient-kpi-card blue">
+                <div class="kpi-label">DEALS CLOSED</div>
+                <div class="kpi-value">256</div>
+                <div class="kpi-change">▲ 5.3%</div>
+            </div>
+            <div class="gradient-kpi-card coral">
+                <div class="kpi-label">TOTAL CONTACT</div>
+                <div class="kpi-value">4.2M</div>
+                <div class="kpi-change">▲ 0.7%</div>
+            </div>
+            <div class="gradient-kpi-card yellow">
+                <div class="kpi-label">AVG DEAL</div>
+                <div class="kpi-value">27.65</div>
+                <div class="kpi-change">▲ 69.3%</div>
+            </div>
+        </div>
+
+        <div class="dashboard-grid" style="display: flex; flex-wrap: wrap; gap: 1rem;">
+            <!-- Closed vs Pipeline Value Chart -->
+            <div class="chart-card" style="flex: 0 0 calc(68% - 0.5rem); background: white; border-radius: 8px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+                <div class="chart-header" style="margin-bottom: 0.75rem; padding-bottom: 0.5rem;">
+                    <div class="chart-title-group">
+                        <h3 style="font-size: 0.95rem; margin: 0;">Closed vs Pipeline value</h3>
+                    </div>
+                </div>
+                <div class="chart-body" style="min-height: 250px;">
+                    <canvas id="closedVsPipelineChart" height="150"></canvas>
+                </div>
+                <div class="limitation-notice">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                    </svg>
+                    <div class="limitation-notice-content">
+                        <h4>✓ Fully Possible in HubSpot</h4>
+                        <p>Multi-line charts with dual metrics are standard HubSpot reporting functionality.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Deal Stage Chart -->
+            <div class="chart-card" style="flex: 0 0 calc(30% - 0.5rem); background: white; border-radius: 8px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+                <div class="chart-header" style="margin-bottom: 0.75rem; padding-bottom: 0.5rem;">
+                    <div class="chart-title-group">
+                        <h3 style="font-size: 0.95rem; margin: 0;">Deal Stage</h3>
+                    </div>
+                </div>
+                <div class="chart-body" style="min-height: 250px;">
+                    <canvas id="dealStageHorizontalChart" height="150"></canvas>
+                </div>
+                <div class="limitation-notice">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                    </svg>
+                    <div class="limitation-notice-content">
+                        <h4>✓ Fully Possible in HubSpot</h4>
+                        <p>Horizontal bar charts are native to HubSpot.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Acquisition Funnel -->
+            <div class="chart-card" style="flex: 0 0 100%; background: white; border-radius: 8px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+                <div class="chart-header" style="margin-bottom: 0.75rem; padding-bottom: 0.5rem; display: flex; justify-content: space-between; align-items: center;">
+                    <div class="chart-title-group">
+                        <h3 style="font-size: 0.95rem; margin: 0;">Acquisition funnel</h3>
+                    </div>
+                    <div style="min-width: 120px;">
+                        <select onchange="updateChartFilter('acquisitionFunnel', this)" style="width: 100%; padding: 0.4rem 0.6rem; border: 1px solid #cbd5e0; border-radius: 6px; font-size: 0.75rem; background: white;">
+                            <option>Lead Source</option>
+                            <option>All</option>
+                            <option>Referrals</option>
+                            <option>Email Marketing</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="chart-body" style="padding: 1rem;">
+                    <div class="funnel-container" style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;">
+                        <div class="funnel-stage" style="flex: 1; text-align: center;">
+                            <div style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); padding: 1rem; border-radius: 50%; width: 70px; height: 70px; margin: 0 auto; display: flex; align-items: center; justify-content: center; flex-direction: column; box-shadow: 0 4px 15px rgba(79, 172, 254, 0.3);">
+                                <div style="font-size: 1.2rem; font-weight: 700; color: white;">222</div>
+                            </div>
+                            <div style="margin-top: 0.25rem; font-size: 0.7rem; font-weight: 600;">Contact<br>Stage 0-1</div>
+                        </div>
+                        
+                        <div style="font-size: 0.9rem; color: #cbd6e2;">→<br><span style="font-size: 0.65rem; color: #10b981;">94%</span></div>
+                        
+                        <div class="funnel-stage" style="flex: 1; text-align: center;">
+                            <div style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); padding: 0.9rem; border-radius: 50%; width: 65px; height: 65px; margin: 0 auto; display: flex; align-items: center; justify-content: center; flex-direction: column; box-shadow: 0 4px 15px rgba(67, 233, 123, 0.3);">
+                                <div style="font-size: 1.1rem; font-weight: 700; color: white;">2,360</div>
+                            </div>
+                            <div style="margin-top: 0.25rem; font-size: 0.7rem; font-weight: 600;">MQL<br>Stage 1-3</div>
+                        </div>
+                        
+                        <div style="font-size: 0.9rem; color: #cbd6e2;">→<br><span style="font-size: 0.65rem; color: #10b981;">94%</span></div>
+                        
+                        <div class="funnel-stage" style="flex: 1; text-align: center;">
+                            <div style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); padding: 0.8rem; border-radius: 50%; width: 58px; height: 58px; margin: 0 auto; display: flex; align-items: center; justify-content: center; flex-direction: column; box-shadow: 0 4px 15px rgba(250, 112, 154, 0.3);">
+                                <div style="font-size: 1rem; font-weight: 700; color: white;">135</div>
+                            </div>
+                            <div style="margin-top: 0.25rem; font-size: 0.7rem; font-weight: 600;">SQL<br>Stage 3-4</div>
+                        </div>
+                        
+                        <div style="font-size: 0.9rem; color: #cbd6e2;">→<br><span style="font-size: 0.65rem; color: #10b981;">80%</span></div>
+                        
+                        <div class="funnel-stage" style="flex: 1; text-align: center;">
+                            <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 0.7rem; border-radius: 50%; width: 50px; height: 50px; margin: 0 auto; display: flex; align-items: center; justify-content: center; flex-direction: column; box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);">
+                                <div style="font-size: 0.9rem; font-weight: 700; color: white;">13</div>
+                            </div>
+                            <div style="margin-top: 0.25rem; font-size: 0.65rem; font-weight: 600;">Demo<br>Sched</div>
+                        </div>
+                        
+                        <div style="font-size: 0.9rem; color: #cbd6e2;">→<br><span style="font-size: 0.65rem; color: #10b981;">11%</span></div>
+                        
+                        <div class="funnel-stage" style="flex: 1; text-align: center;">
+                            <div style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); padding: 0.6rem; border-radius: 50%; width: 42px; height: 42px; margin: 0 auto; display: flex; align-items: center; justify-content: center; flex-direction: column; box-shadow: 0 4px 15px rgba(240, 147, 251, 0.3);">
+                                <div style="font-size: 0.85rem; font-weight: 700; color: white;">5</div>
+                            </div>
+                            <div style="margin-top: 0.25rem; font-size: 0.65rem; font-weight: 600;">Deals<br>Won</div>
+                        </div>
+                        
+                        <div style="font-size: 0.9rem; color: #cbd6e2;">→<br><span style="font-size: 0.65rem; color: #10b981;">10%</span></div>
+                        
+                        <div class="funnel-stage" style="flex: 1; text-align: center;">
+                            <div style="background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); padding: 0.5rem; border-radius: 50%; width: 35px; height: 35px; margin: 0 auto; display: flex; align-items: center; justify-content: center; flex-direction: column; box-shadow: 0 4px 15px rgba(252, 182, 159, 0.3);">
+                                <div style="font-size: 0.75rem; font-weight: 700; color: #d35400;">1</div>
+                            </div>
+                            <div style="margin-top: 0.25rem; font-size: 0.65rem; font-weight: 600;">Repeat</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="limitation-notice">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                        <line x1="12" y1="9" x2="12" y2="13"></line>
+                        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                    </svg>
+                    <div class="limitation-notice-content">
+                        <h4>⚠ Limited in HubSpot</h4>
+                        <p>Funnel visualizations are available with conversion rates. However, the per-chart "Lead Source" filter is NOT supported - only global filters work in HubSpot.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sales Activity Table -->
+            <div class="chart-card" style="flex: 0 0 100%; background: white; border-radius: 8px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+                <div class="chart-header" style="margin-bottom: 0.75rem; padding-bottom: 0.5rem;">
+                    <div class="chart-title-group">
+                        <h3 style="font-size: 0.95rem; margin: 0;">Sales activity</h3>
+                    </div>
+                </div>
+                <div class="chart-body" style="min-height: auto; overflow-x: auto;">
+                    <table class="dashboard-table" style="font-size: 0.8rem;">
+                        <thead>
+                            <tr>
+                                <th style="min-width: 80px;"></th>
+                                <th style="min-width: 60px;">Calls<br>New</th>
+                                <th style="min-width: 40px;">RL</th>
+                                <th style="min-width: 40px;">DL</th>
+                                <th style="min-width: 40px;">GL</th>
+                                <th style="min-width: 40px;">EL</th>
+                                <th style="min-width: 60px;">Pres</th>
+                                <th style="min-width: 60px;">Stage</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Jul 2025</strong></td>
+                                <td style="background: #e8f4f8;">36</td>
+                                <td style="background: #e8f4f8;">35</td>
+                                <td style="background: #e8f4f8;">25</td>
+                                <td style="background: #e8f4f8;">24</td>
+                                <td>9</td>
+                                <td>7</td>
+                                <td>6</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Jun 2025</strong></td>
+                                <td style="background: #e8f4f8;">30</td>
+                                <td style="background: #e8f4f8;">32</td>
+                                <td style="background: #e8f4f8;">22</td>
+                                <td style="background: #e8f4f8;">20</td>
+                                <td>8</td>
+                                <td>6</td>
+                                <td>5</td>
+                            </tr>
+                            <tr>
+                                <td><strong>May 2025</strong></td>
+                                <td>8</td>
+                                <td>2</td>
+                                <td>1</td>
+                                <td>2</td>
+                                <td>0</td>
+                                <td>1</td>
+                                <td>0</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="limitation-notice">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                    </svg>
+                    <div class="limitation-notice-content">
+                        <h4>✓ Fully Possible in HubSpot</h4>
+                        <p>Activity tables grouped by time period are standard HubSpot functionality.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Acquisition by Channel Table -->
+            <div class="chart-card" style="flex: 0 0 100%; background: white; border-radius: 8px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+                <div class="chart-header" style="margin-bottom: 0.75rem; padding-bottom: 0.5rem; display: flex; justify-content: space-between; align-items: center;">
+                    <div class="chart-title-group">
+                        <h3 style="font-size: 0.95rem; margin: 0;">Acquisition by channel</h3>
+                    </div>
+                    <div style="min-width: 120px;">
+                        <select onchange="updateChartFilter('acquisitionChannel', this)" style="width: 100%; padding: 0.4rem 0.6rem; border: 1px solid #cbd5e0; border-radius: 6px; font-size: 0.75rem; background: white;">
+                            <option>Display</option>
+                            <option>Revenue + Conversion</option>
+                            <option>Revenue Only</option>
+                            <option>Conversion Only</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="chart-body" style="min-height: auto; overflow-x: auto;">
+                    <table class="dashboard-table" style="font-size: 0.75rem; width: 100%;">
+                        <thead>
+                            <tr>
+                                <th style="min-width: 70px;">Channel</th>
+                                <th style="min-width: 45px;">MQL</th>
+                                <th style="min-width: 45px;">SQL</th>
+                                <th style="min-width: 50px;">Demo</th>
+                                <th style="min-width: 40px;">Opp</th>
+                                <th style="min-width: 45px;">Won</th>
+                                <th style="min-width: 45px;">Lost</th>
+                                <th style="min-width: 45px;">Cust</th>
+                                <th style="min-width: 45px;">Rpt</th>
+                                <th style="background: #10b981; color: white; min-width: 65px;">Rev</th>
+                                <th style="background: #ef4444; color: white; min-width: 55px;">Conv%</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Outreach</strong></td>
+                                <td style="background: #dbeafe;">2.8K</td>
+                                <td style="background: #fed7aa;">344</td>
+                                <td style="background: #bbf7d0;">134</td>
+                                <td style="background: #fecaca;">78</td>
+                                <td style="background: #c7d2fe;">42</td>
+                                <td>13</td>
+                                <td>3</td>
+                                <td></td>
+                                <td style="background: #d1fae5;">2:02</td>
+                                <td style="background: #fecdd3;">3.33%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Marketing</strong></td>
+                                <td style="background: #dbeafe;">1.1K</td>
+                                <td style="background: #fed7aa;">181</td>
+                                <td style="background: #bbf7d0;">82</td>
+                                <td style="background: #fecaca;">40</td>
+                                <td style="background: #c7d2fe;">18</td>
+                                <td>3</td>
+                                <td>3</td>
+                                <td></td>
+                                <td style="background: #d1fae5;">1:31</td>
+                                <td style="background: #fecdd3;">3.79%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Prop Base</strong></td>
+                                <td style="background: #dbeafe;">997</td>
+                                <td style="background: #fed7aa;">196</td>
+                                <td style="background: #bbf7d0;">138</td>
+                                <td style="background: #fecaca;">62</td>
+                                <td style="background: #c7d2fe;">39</td>
+                                <td>6</td>
+                                <td>1</td>
+                                <td></td>
+                                <td style="background: #d1fae5;">1:39</td>
+                                <td style="background: #fecdd3;">4.19%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Paid Srch</strong></td>
+                                <td style="background: #dbeafe;">811</td>
+                                <td style="background: #fed7aa;">142</td>
+                                <td style="background: #bbf7d0;">118</td>
+                                <td style="background: #fecaca;">45</td>
+                                <td style="background: #c7d2fe;">27</td>
+                                <td>6</td>
+                                <td>1</td>
+                                <td></td>
+                                <td style="background: #d1fae5;">1:54</td>
+                                <td style="background: #fecdd3;">4.71%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Online Ad</strong></td>
+                                <td style="background: #dbeafe;">455</td>
+                                <td style="background: #fed7aa;">77</td>
+                                <td style="background: #bbf7d0;">42</td>
+                                <td style="background: #fecaca;">21</td>
+                                <td style="background: #c7d2fe;">12</td>
+                                <td>2</td>
+                                <td>1</td>
+                                <td></td>
+                                <td style="background: #d1fae5;">1:43</td>
+                                <td style="background: #fecdd3;">3.98%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Email</strong></td>
+                                <td style="background: #dbeafe;">96</td>
+                                <td style="background: #fed7aa;">31</td>
+                                <td style="background: #bbf7d0;">14</td>
+                                <td style="background: #fecaca;">5</td>
+                                <td style="background: #c7d2fe;">2</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td style="background: #d1fae5;">1:43</td>
+                                <td style="background: #fecdd3;">4.52%</td>
+                            </tr>
+                            <tr style="font-weight: 700; border-top: 2px solid #cbd6e2;">
+                                <td>Total</td>
+                                <td>5.7K</td>
+                                <td>1.1K</td>
+                                <td>683</td>
+                                <td>316</td>
+                                <td>177</td>
+                                <td>95</td>
+                                <td>25</td>
+                                <td>4</td>
+                                <td style="background: #d1fae5;">2:00</td>
+                                <td style="background: #fecdd3;">5.25%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="limitation-notice">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                        <line x1="12" y1="9" x2="12" y2="13"></line>
+                        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                    </svg>
+                    <div class="limitation-notice-content">
+                        <h4>⚠ Limited in HubSpot</h4>
+                        <p>Multi-column tables with aggregations and colored cells are supported. However, the per-chart "Display" filter (Revenue+Conversion toggle) is NOT supported - only global filters work in HubSpot.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Open Deals Table -->
+            <div class="chart-card" style="flex: 0 0 100%; background: white; border-radius: 8px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+                <div class="chart-header" style="margin-bottom: 0.75rem; padding-bottom: 0.5rem;">
+                    <div class="chart-title-group">
+                        <h3 style="font-size: 0.95rem; margin: 0;">Open deals</h3>
+                    </div>
+                </div>
+                <div class="chart-body" style="min-height: auto; overflow-x: auto;">
+                    <table class="dashboard-table" style="font-size: 0.8rem;">
+                        <thead>
+                            <tr>
+                                <th style="min-width: 40px;">ID</th>
+                                <th style="min-width: 120px;">Name</th>
+                                <th style="min-width: 80px;">Owner</th>
+                                <th style="min-width: 100px;">Stage</th>
+                                <th style="min-width: 70px;">Amount</th>
+                                <th style="min-width: 60px;">Prob.</th>
+                                <th style="min-width: 50px;">Age</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1645</td>
+                                <td><span class="deal-name">SalesForce Enterprise</span></td>
+                                <td>Lily Nguyen</td>
+                                <td>Appointment scheduled</td>
+                                <td>$8400</td>
+                                <td>86.00%</td>
+                                <td>8</td>
+                            </tr>
+                            <tr>
+                                <td>187</td>
+                                <td><span class="deal-name">Snapchat Basic</span></td>
+                                <td>Daniel Garcia</td>
+                                <td>Appointment scheduled</td>
+                                <td>20000</td>
+                                <td>90.00%</td>
+                                <td>37</td>
+                            </tr>
+                            <tr>
+                                <td>1553</td>
+                                <td><span class="deal-name">VMware Premium</span></td>
+                                <td>Ahmad Hassan</td>
+                                <td>Qualified to buy</td>
+                                <td>11100</td>
+                                <td>20.00%</td>
+                                <td>91</td>
+                            </tr>
+                            <tr>
+                                <td>1152</td>
+                                <td><span class="deal-name">Easy Enterprise</span></td>
+                                <td>Emma Chen</td>
+                                <td>Presentation scheduled</td>
+                                <td>5000</td>
+                                <td>20.00%</td>
+                                <td>37</td>
+                            </tr>
+                            <tr>
+                                <td>2706</td>
+                                <td><span class="deal-name">Apple Basic</span></td>
+                                <td>Lily Nguyen</td>
+                                <td>Decision maker bought-in</td>
+                                <td>6200</td>
+                                <td>70.00%</td>
+                                <td>3</td>
+                            </tr>
+                            <tr>
+                                <td>4938</td>
+                                <td><span class="deal-name">Oracle Basic</span></td>
+                                <td>Isabella Rossi</td>
+                                <td>Contract sent</td>
+                                <td>3000</td>
+                                <td>10.00%</td>
+                                <td>5</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div style="text-align: center; padding: 0.5rem; color: #6b7280; font-size: 0.75rem;">
+                        1 - 50 / 256 &nbsp; &lt; &nbsp; &gt;
+                    </div>
+                </div>
+                <div class="limitation-notice">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                    </svg>
+                    <div class="limitation-notice-content">
+                        <h4>✓ Fully Possible in HubSpot</h4>
+                        <p>Deal list tables with custom columns and pagination are native functionality.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Top Open Deals, Top Won Deals, Stalled Deals Row -->
+            <div class="chart-card" style="flex: 0 0 calc(33.33% - 0.7rem); background: white; border-radius: 8px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+                <div class="chart-header" style="margin-bottom: 0.75rem; padding-bottom: 0.5rem;">
+                    <div class="chart-title-group">
+                        <h3 style="font-size: 0.95rem; margin: 0;">Top open deals</h3>
+                    </div>
+                </div>
+                <div class="chart-body" style="min-height: auto;">
+                    <table class="dashboard-table compact">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Probability</th>
+                                <th>Closed amount</th>
+                                <th>Owner</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Tesla Enterprise</td>
+                                <td>74600</td>
+                                <td>79.00%</td>
+                                <td>Muhammad Ali</td>
+                            </tr>
+                            <tr>
+                                <td>Bachman's Enterprise</td>
+                                <td>74000</td>
+                                <td>43.00%</td>
+                                <td>Sofia Lee</td>
+                            </tr>
+                            <tr>
+                                <td>Reddit Basic</td>
+                                <td>74000</td>
+                                <td>43.00%</td>
+                                <td>Sebastian Muller</td>
+                            </tr>
+                            <tr>
+                                <td>Meta Basic</td>
+                                <td>73400</td>
+                                <td>30.00%</td>
+                                <td>Oliver Kim</td>
+                            </tr>
+                            <tr>
+                                <td>Oracle Premium</td>
+                                <td>73000</td>
+                                <td>43.00%</td>
+                                <td>Ahmed Hassan</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div style="text-align: center; padding: 0.5rem; color: #6b7280; font-size: 0.75rem;">
+                        1 - 5 / 235 &nbsp; &lt; &nbsp; &gt;
+                    </div>
+                </div>
+                <div class="limitation-notice compact">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                    </svg>
+                    <div class="limitation-notice-content">
+                        <h4>✓ Possible</h4>
+                        <p>Sorted deal lists native to HubSpot.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chart-card" style="flex: 0 0 calc(33.33% - 0.7rem); background: white; border-radius: 8px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+                <div class="chart-header" style="margin-bottom: 0.75rem; padding-bottom: 0.5rem;">
+                    <div class="chart-title-group">
+                        <h3 style="font-size: 0.95rem; margin: 0;">Top won deals</h3>
+                    </div>
+                </div>
+                <div class="chart-body" style="min-height: auto;">
+                    <table class="dashboard-table compact">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Closed amount</th>
+                                <th>Owner</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Snapchat Premium</td>
+                                <td>$2700</td>
+                                <td>Muhammad Ali</td>
+                            </tr>
+                            <tr>
+                                <td>BlackRock Lee</td>
+                                <td>$3100</td>
+                                <td>Emma Chen</td>
+                            </tr>
+                            <tr>
+                                <td>VMware Premium</td>
+                                <td>44000</td>
+                                <td>Sebastian Muller</td>
+                            </tr>
+                            <tr>
+                                <td>Costco Group</td>
+                                <td>65600</td>
+                                <td>Oliver Kim</td>
+                            </tr>
+                            <tr>
+                                <td>Salesforce Enterprise</td>
+                                <td>68000</td>
+                                <td>Salesforce Enterprise</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div style="text-align: center; padding: 0.5rem; color: #6b7280; font-size: 0.75rem;">
+                        1 - 5 / 13 &nbsp; &lt; &nbsp; &gt;
+                    </div>
+                </div>
+                <div class="limitation-notice compact">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                    </svg>
+                    <div class="limitation-notice-content">
+                        <h4>✓ Possible</h4>
+                        <p>Won deal reports fully supported.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chart-card" style="flex: 0 0 calc(33.33% - 0.7rem); background: white; border-radius: 8px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+                <div class="chart-header" style="margin-bottom: 0.75rem; padding-bottom: 0.5rem;">
+                    <div class="chart-title-group">
+                        <h3 style="font-size: 0.95rem; margin: 0;">Stalled deals</h3>
+                    </div>
+                </div>
+                <div class="chart-body" style="min-height: auto;">
+                    <table class="dashboard-table compact">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Amount</th>
+                                <th>Date since created</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Bachman's Enterprise</td>
+                                <td>74000</td>
+                                <td>457</td>
+                            </tr>
+                            <tr>
+                                <td>Oracle Premium</td>
+                                <td>73000</td>
+                                <td>571</td>
+                            </tr>
+                            <tr>
+                                <td>BlackRock Premium</td>
+                                <td>21300</td>
+                                <td>134</td>
+                            </tr>
+                            <tr>
+                                <td>SMA Lee</td>
+                                <td>43600</td>
+                                <td>484</td>
+                            </tr>
+                            <tr>
+                                <td>Salesforce Enterprise</td>
+                                <td>68000</td>
+                                <td>502</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div style="text-align: center; padding: 0.5rem; color: #6b7280; font-size: 0.75rem;">
+                        1 - 5 / 10 &nbsp; &lt; &nbsp; &gt;
+                    </div>
+                </div>
+                <div class="limitation-notice compact">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                    </svg>
+                    <div class="limitation-notice-content">
+                        <h4>✓ Possible</h4>
+                        <p>Time-based filtering fully supported.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pipeline by State & Industry -->
+            <div class="chart-card" style="flex: 0 0 calc(40% - 0.5rem); background: white; border-radius: 8px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+                <div class="chart-header" style="margin-bottom: 0.75rem; padding-bottom: 0.5rem;">
+                    <div class="chart-title-group">
+                        <h3 style="font-size: 0.95rem; margin: 0;">Pipeline by state</h3>
+                    </div>
+                </div>
+                <div class="chart-body" style="min-height: 200px;">
+                    <canvas id="pipelineByStateChart" height="180"></canvas>
+                </div>
+                <div class="limitation-notice compact">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                    </svg>
+                    <div class="limitation-notice-content">
+                        <h4>✓ Possible</h4>
+                        <p>Donut charts by custom properties are standard.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chart-card" style="flex: 0 0 calc(58% - 0.5rem); background: white; border-radius: 8px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+                <div class="chart-header" style="margin-bottom: 0.75rem; padding-bottom: 0.5rem;">
+                    <div class="chart-title-group">
+                        <h3 style="font-size: 0.95rem; margin: 0;">Pipeline by Industry</h3>
+                    </div>
+                </div>
+                <div class="chart-body" style="min-height: 200px;">
+                    <canvas id="pipelineByIndustryChart" height="180"></canvas>
+                </div>
+                <div class="limitation-notice compact">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                    </svg>
+                    <div class="limitation-notice-content">
+                        <h4>✓ Possible</h4>
+                        <p>Industry-based reporting available with custom properties.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GP% at Tech & Delivery Gauges -->
+            <div class="chart-card" style="flex: 0 0 calc(48% - 0.5rem); background: white; border-radius: 8px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+                <div class="chart-header" style="margin-bottom: 0.75rem; padding-bottom: 0.5rem;">
+                    <div class="chart-title-group">
+                        <h3 style="font-size: 0.95rem; margin: 0;">GP% at Tech Handover (FY26)</h3>
+                    </div>
+                </div>
+                <div class="chart-body" style="position: relative; height: 160px; overflow: hidden; margin-bottom: 0.5rem;">
+                    <div style="text-align: center; padding-top: 0.5rem;">
+                        <div style="font-size: 1.5rem; font-weight: 700; color: #ef4444;">0</div>
+                        <div style="font-size: 0.7rem; color: #9ca3af; margin-top: 0.25rem;">Target: 43</div>
+                    </div>
+                    <canvas id="gpTechChart" height="80"></canvas>
+                </div>
+                <div class="limitation-notice compact">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                        <line x1="12" y1="9" x2="12" y2="13"></line>
+                        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                    </svg>
+                    <div class="limitation-notice-content">
+                        <h4>⚠ Limited</h4>
+                        <p>Gauge charts require custom reporting or third-party apps.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chart-card" style="flex: 0 0 calc(50% - 0.5rem); background: white; border-radius: 8px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+                <div class="chart-header" style="margin-bottom: 0.75rem; padding-bottom: 0.5rem;">
+                    <div class="chart-title-group">
+                        <h3 style="font-size: 0.95rem; margin: 0;">GP% at Delivery Handover FY26</h3>
+                    </div>
+                </div>
+                <div class="chart-body" style="position: relative; height: 160px; overflow: hidden; margin-bottom: 0.5rem;">
+                    <div style="text-align: center; padding-top: 0.5rem;">
+                        <div style="font-size: 1.5rem; font-weight: 700; color: #f59e0b;">32.66</div>
+                        <div style="font-size: 0.7rem; color: #9ca3af; margin-top: 0.25rem;">Target: 43</div>
+                        <div style="display: inline-block; background: #fef3c7; color: #d97706; padding: 0.15rem 0.4rem; border-radius: 6px; font-size: 0.65rem; font-weight: 600; margin-top: 0.25rem;">
+                            ▼ 2.43 | 6.9%
+                        </div>
+                    </div>
+                    <canvas id="gpDeliveryChart" height="80"></canvas>
+                </div>
+                <div class="limitation-notice compact">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                        <line x1="12" y1="9" x2="12" y2="13"></line>
+                        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                    </svg>
+                    <div class="limitation-notice-content">
+                        <h4>⚠ Limited</h4>
+                        <p>Gauge charts require custom reporting or third-party apps.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <footer class="page-footer" style="margin-top: 2rem; padding: 1rem; text-align: center; color: #6b7280; font-size: 0.875rem;">
+            <p>HubSpot Capabilities Mock-up Project | <a href="index.html" style="color: #0091ae; text-decoration: none;">Back to Overview</a></p>
+        </footer>
+        </div>
+    </main>
+
+    <script src="js/script.js"></script>
+    <script src="js/charts.js"></script>
+    <script>
+        // Initialize all charts
+        let charts = {};
+        
+        window.addEventListener('DOMContentLoaded', function() {
+            charts.closedVsPipeline = createClosedVsPipelineChart('closedVsPipelineChart');
+            charts.dealStageHorizontal = createDealStageHorizontalChart('dealStageHorizontalChart');
+            charts.pipelineByState = createPipelineByStateChart('pipelineByStateChart');
+            charts.pipelineByIndustry = createPipelineByIndustryChart('pipelineByIndustryChart');
+            charts.gpTech = createGPGaugeChart('gpTechChart', 0, 43);
+            charts.gpDelivery = createGPGaugeChart('gpDeliveryChart', 32.66, 43);
+        });
+
+        // Filter functions
+        function applyFilters() {
+            const monthFilter = document.getElementById('monthFilter').value;
+            const pipelineStageFilter = document.getElementById('pipelineStageFilter').value;
+            const locationFilter = document.getElementById('locationFilter').value;
+            const leadSourceFilter = document.getElementById('leadSourceFilter').value;
+            
+            showNotification(`✓ Global filters applied: ${monthFilter}, ${pipelineStageFilter}, ${locationFilter}, ${leadSourceFilter}`);
+            console.log('Filters applied:', { monthFilter, pipelineStageFilter, locationFilter, leadSourceFilter });
+        }
+
+        function resetFilters() {
+            document.getElementById('monthFilter').selectedIndex = 5;
+            document.getElementById('pipelineStageFilter').selectedIndex = 0;
+            document.getElementById('locationFilter').selectedIndex = 0;
+            document.getElementById('leadSourceFilter').selectedIndex = 0;
+            
+            showNotification('Filters reset to default values');
+        }
+
+        // Per-chart filter function (NOT POSSIBLE in HubSpot - Demo only)
+        function updateChartFilter(chartName, selectElement) {
+            const filterValue = selectElement.value;
+            const filterLabel = selectElement.previousElementSibling.textContent.replace(':', '');
+            
+            // Highlight the chart temporarily
+            const chartCard = selectElement.closest('.chart-card');
+            chartCard.style.transition = 'all 0.3s ease';
+            chartCard.style.boxShadow = '0 0 20px rgba(242, 84, 91, 0.3)';
+            chartCard.style.transform = 'scale(1.02)';
+            
+            setTimeout(() => {
+                chartCard.style.boxShadow = '';
+                chartCard.style.transform = '';
+            }, 500);
+            
+            showNotification(`⚠ Per-chart filter changed: ${filterLabel} = "${filterValue}" (NOT POSSIBLE in HubSpot)`);
+            console.log(`Chart: ${chartName}, Filter: ${filterLabel}, Value: ${filterValue}`);
+        }
+
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                color: white;
+                padding: 1rem 1.5rem;
+                border-radius: 8px;
+                box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+                z-index: 10000;
+                font-weight: 500;
+                max-width: 400px;
+                animation: slideIn 0.3s ease;
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+    </script>
+
+    <style>
+        /* Gradient KPI Cards */
+        .gradient-kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 0.75rem;
+            margin: 0.5rem 0 1rem 0;
+        }
+        .gradient-kpi-card {
+            padding: 0.75rem 0.85rem;
+            border-radius: 8px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .gradient-kpi-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+        }
+        .gradient-kpi-card.teal {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        }
+        .gradient-kpi-card.blue {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+        .gradient-kpi-card.coral {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+        .gradient-kpi-card.yellow {
+            background: linear-gradient(135deg, #f7b733 0%, #fc4a1a 100%);
+        }
+        .gradient-kpi-card .kpi-label {
+            font-size: 0.6rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            opacity: 0.9;
+            margin-bottom: 0.3rem;
+        }
+        .gradient-kpi-card .kpi-value {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 0.2rem;
+        }
+        .gradient-kpi-card .kpi-change {
+            font-size: 0.65rem;
+            font-weight: 600;
+            opacity: 0.95;
+        }
+        .dashboard-table.compact {
+            font-size: 0.8rem;
+        }
+        .dashboard-table.compact th,
+        .dashboard-table.compact td {
+            padding: 0.5rem 0.75rem;
+        }
+        .limitation-notice.compact {
+            padding: 0.5rem;
+            font-size: 0.8rem;
+        }
+        
+        /* Ensure no overflow */
+        .dashboard-wrapper {
+            overflow-x: hidden;
+            background: #f5f8fa;
+            padding-top: 1rem !important;
+            padding-bottom: 2rem !important;
+        }
+        .dashboard-grid {
+            max-width: 100%;
+        }
+        .chart-card {
+            max-width: 100%;
+            overflow: hidden;
+        }
+        
+        /* Responsive design */
+        @media (max-width: 1200px) {
+            .gradient-kpi-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            .chart-card[style*="calc(68%"], 
+            .chart-card[style*="calc(58%"],
+            .chart-card[style*="calc(50%"],
+            .chart-card[style*="calc(48%"],
+            .chart-card[style*="calc(40%"],
+            .chart-card[style*="calc(33.33%"],
+            .chart-card[style*="calc(30%"] {
+                flex: 0 0 100% !important;
+            }
+        }
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        @keyframes slideOut {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+        }
+    </style>
+</body>
+</html>
+
+
+
+
+

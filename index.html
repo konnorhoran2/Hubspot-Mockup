@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HubSpot Dashboard Mock-up Project</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+                <span>HubSpot Mock-up</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Overview</a></li>
+                <li><a href="leadership-dashboard.html">Leadership Dashboard</a></li>
+                <li><a href="reporting-dashboard.html">Reporting Dashboard</a></li>
+                <li><a href="sales-marketing-dashboard.html">Sales × Marketing</a></li>
+                <li><a href="mockups.html">Mock-ups</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <header class="page-header">
+            <h1>HubSpot Dashboard Capability Analysis</h1>
+            <p class="subtitle">Interactive mock-ups demonstrating what can and cannot be achieved with HubSpot's native reporting tools</p>
+        </header>
+
+        <section class="mockup-section">
+            <h2 style="text-align: center; margin-bottom: 2rem; color: var(--secondary-color);">🎯 Interactive Dashboard Mock-ups</h2>
+            <p style="text-align: center; color: var(--text-secondary); margin-bottom: 2rem;">Click to explore fully interactive dashboards built with Chart.js</p>
+            
+            <div class="dashboard-grid" style="grid-template-columns: repeat(3, 1fr); max-width: 1400px; margin: 0 auto;">
+                <div class="dashboard-card">
+                    <div class="card-content">
+                        <h3>Leadership Dashboard</h3>
+                        <p><strong>Live Implementation with Real Charts:</strong></p>
+                        <ul style="margin: 0.75rem 0; padding-left: 1.5rem; color: var(--text-secondary);">
+                            <li>Deal stage breakdown (bar charts)</li>
+                            <li>Gross profit tracking (line charts)</li>
+                            <li>KPI cards with metrics</li>
+                            <li>Deal list tables</li>
+                            <li>Interactive filters</li>
+                        </ul>
+                        <div style="display: flex; gap: 0.75rem; margin-top: 1rem; flex-wrap: wrap;">
+                            <a href="leadership-dashboard.html" class="btn btn-primary">View Interactive Dashboard →</a>
+                            <a href="mockups.html" class="btn btn-secondary">View Mock-ups</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="card-content">
+                        <h3>Reporting Dashboard</h3>
+                        <p><strong>Live Implementation with Real Charts:</strong></p>
+                        <ul style="margin: 0.75rem 0; padding-left: 1.5rem; color: var(--text-secondary);">
+                            <li>Conversion funnel (alternative visualization)</li>
+                            <li>Pipeline value by stage (stacked bars)</li>
+                            <li>Sales activity tracking (multi-line)</li>
+                            <li>Deal size distribution (doughnut)</li>
+                            <li>Revenue trends (area charts)</li>
+                        </ul>
+                        <div style="display: flex; gap: 0.75rem; margin-top: 1rem; flex-wrap: wrap;">
+                            <a href="reporting-dashboard.html" class="btn btn-primary">View Interactive Dashboard →</a>
+                            <a href="mockups.html" class="btn btn-secondary">View Mock-ups</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="card-content">
+                        <h3>Sales × Marketing Dashboard</h3>
+                        <p><strong>Live Implementation with Real Charts:</strong></p>
+                        <ul style="margin: 0.75rem 0; padding-left: 1.5rem; color: var(--text-secondary);">
+                            <li>Acquisition funnel with conversion rates</li>
+                            <li>Channel performance tables</li>
+                            <li>Pipeline by state & industry (donuts)</li>
+                            <li>GP% gauge charts</li>
+                            <li>Open/won/stalled deal tables</li>
+                        </ul>
+                        <div style="display: flex; gap: 0.75rem; margin-top: 1rem; flex-wrap: wrap;">
+                            <a href="sales-marketing-dashboard.html" class="btn btn-primary">View Interactive Dashboard →</a>
+                            <a href="mockups.html" class="btn btn-secondary">View Mock-ups</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="capability-overview">
+            <h2>Capability Assessment</h2>
+            <div class="capability-grid">
+                <div class="capability-item possible">
+                    <div class="capability-icon">✓</div>
+                    <h3>Fully Achievable (45%)</h3>
+                    <ul>
+                        <li>Deal stage reporting & bar charts</li>
+                        <li>Sales pipeline visualizations</li>
+                        <li>Date range filters (global)</li>
+                        <li>Deal owner/team filters</li>
+                        <li>Deal amount calculations</li>
+                        <li>Line/bar/pie charts</li>
+                        <li>List-based reports with sorting</li>
+                        <li>KPI cards and metrics</li>
+                    </ul>
+                </div>
+
+                <div class="capability-item limited">
+                    <div class="capability-icon">⚠</div>
+                    <h3>Limited/Workarounds (35%)</h3>
+                    <ul>
+                        <li>Custom target lines (static only)</li>
+                        <li>Funnel charts (bar chart alternative)</li>
+                        <li>Custom calculations (limited formulas)</li>
+                        <li>Multiple metric breakdowns</li>
+                        <li>Conditional logic (basic only)</li>
+                        <li>Cross-object reporting (limited)</li>
+                        <li>Multiple dashboards vs one combined</li>
+                    </ul>
+                </div>
+
+                <div class="capability-item not-possible">
+                    <div class="capability-icon">✗</div>
+                    <h3>Not Possible (20%)</h3>
+                    <ul>
+                        <li>Per-report dropdown filters</li>
+                        <li>Dynamic target lines based on selection</li>
+                        <li>Advanced funnel visualizations</li>
+                        <li>External data (without Data Hub)</li>
+                        <li>Complex conditional calculations</li>
+                        <li>Custom chart types beyond standard</li>
+                        <li>Report-specific filter panels</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="mockup-section">
+            <div class="mockup-container">
+                <h3>📊 What's Different in This Project</h3>
+                <div style="margin-top: 1.5rem;">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+                        <div style="padding: 1.5rem; background: #e6f7f4; border-radius: 12px; border-left: 4px solid var(--success-green);">
+                            <h4 style="color: var(--secondary-color); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem;">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                                Real Interactive Charts
+                            </h4>
+                            <p style="color: var(--text-secondary); font-size: 0.95rem; margin: 0;">
+                                Not just images! Built with Chart.js to show actual working dashboards with real data visualizations
+                            </p>
+                        </div>
+                        <div style="padding: 1.5rem; background: #e6f3ff; border-radius: 12px; border-left: 4px solid var(--primary-blue);">
+                            <h4 style="color: var(--secondary-color); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem;">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 2v20M2 12h20"></path>
+                                </svg>
+                                Working Filters
+                            </h4>
+                            <p style="color: var(--text-secondary); font-size: 0.95rem; margin: 0;">
+                                Interactive global filters that demonstrate HubSpot's actual filtering capabilities
+                            </p>
+                        </div>
+                        <div style="padding: 1.5rem; background: #fef8e7; border-radius: 12px; border-left: 4px solid var(--warning-color);">
+                            <h4 style="color: var(--secondary-color); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem;">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                                    <line x1="12" y1="9" x2="12" y2="13"></line>
+                                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                                </svg>
+                                Clear Limitations
+                            </h4>
+                            <p style="color: var(--text-secondary); font-size: 0.95rem; margin: 0;">
+                                Each chart includes notes about what's possible vs impossible in HubSpot
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="next-steps">
+            <h2>Project Navigation</h2>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>Visual Mock-ups</h3>
+                    <p>See static designs of HubSpot implementation</p>
+                    <div style="margin-top: 1rem;">
+                        <a href="mockups.html" style="color: var(--primary-color); font-weight: 600;">View Mock-ups →</a>
+                    </div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>Interactive Dashboards</h3>
+                    <p>Explore working mock-ups with real charts</p>
+                    <div style="margin-top: 1rem;">
+                        <a href="leadership-dashboard.html" style="color: var(--primary-color); font-weight: 600;">Leadership →</a><br>
+                        <a href="reporting-dashboard.html" style="color: var(--primary-color); font-weight: 600;">Reporting →</a><br>
+                        <a href="sales-marketing-dashboard.html" style="color: var(--primary-color); font-weight: 600;">Sales × Marketing →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mockup-section">
+            <div class="mockup-container" style="background: linear-gradient(135deg, #ff7a59 0%, #ff8f73 100%); color: white; text-align: center; padding: 3rem 2rem;">
+                <h2 style="color: white; margin-bottom: 1rem; font-size: 2rem;">🚀 Start Exploring</h2>
+                <p style="font-size: 1.125rem; margin-bottom: 2rem; opacity: 0.95;">
+                    Click below to see the interactive dashboards built with real Chart.js visualizations
+                </p>
+                <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                    <a href="leadership-dashboard.html" class="btn" style="background: white; color: var(--primary-color); font-size: 1.125rem; padding: 1rem 2rem;">
+                        Leadership Dashboard →
+                    </a>
+                    <a href="reporting-dashboard.html" class="btn btn-secondary" style="font-size: 1.125rem; padding: 1rem 2rem;">
+                        Reporting Dashboard →
+                    </a>
+                    <a href="mockups.html" class="btn btn-secondary" style="font-size: 1.125rem; padding: 1rem 2rem;">
+                        View Mock-ups →
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <p>&copy; 2024 HubSpot Mock-up Project. Interactive dashboard demonstration with Chart.js.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
